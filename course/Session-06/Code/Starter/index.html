@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Amana Supermarket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Al-Amana Supermarket</h1>
+    <nav aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#sales">Sales</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="products">
+      <h2>Products</h2>
+      <div class="d-flex gap-2 mb-3">
+        <label class="visually-hidden" for="search">Search</label>
+        <input id="search" class="form-control" type="search" placeholder="Search by name">
+        <label class="visually-hidden" for="filter">Filter</label>
+        <select id="filter" class="form-select">
+          <option value="all">All</option>
+          <option value="available">Available</option>
+          <option value="low">Low stock</option>
+        </select>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" id="productsList">
+      </div>
+    </section>
+
+    <section id="sales">
+      <h2>Sales</h2>
+      <p>Total: <strong id="salesTotal">0</strong> EGP</p>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Practice project - Session 6</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

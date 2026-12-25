@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background-color: #f5f7f9;
+}
+
+header {
+  padding: 16px 24px;
+  color: white;
+  background-color: #166534;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  color: white;
+}
+
+main,
+footer {
+  padding: 16px 24px;
+}
+
+.products-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #cbd2da;
+  border-radius: 12px;
+}
+
+button {
+  padding: 8px 16px;
+  color: white;
+  background-color: #166534;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0f4a26;
+}
+
+button:focus-visible {
+  outline: 3px solid #175cd3;
+  outline-offset: 2px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 320px;
+}
+
+input,
+select {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  padding: 8px;
+}
+
+/* TODO 4: media query for screens up to 576px */

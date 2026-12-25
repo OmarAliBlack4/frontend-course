@@ -1,0 +1,20 @@
+.products-list {
+  display: flexbox;
+  gap: 16px;
+}
+
+product-card {
+  width: 220px;
+  padding: 16px;
+  border: 1px solid gray;
+}
+
+img {
+  widht: 100px;
+}
+
+button {
+  background-color: green;
+  color: white
+  padding: 12px 24px;
+}

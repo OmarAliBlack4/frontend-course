@@ -1,0 +1,20 @@
+<h2>Products</h2>
+
+@if (error()) {
+  <p class="alert alert-danger" role="alert">{{ error() }}</p>
+}
+
+<label class="visually-hidden" for="search">Search</label>
+<input id="search" class="form-control mb-3" placeholder="Search by name" (input)="onSearch($event)">
+
+<p>Total sales: <strong id="salesTotal">{{ service.salesTotal() }}</strong> EGP</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+  @for (product of visibleProducts(); track product.id) {
+    <div class="col">
+      <app-product-card [product]="product" (sell)="sell($event)" />
+    </div>
+  } @empty {
+    <p>No products found</p>
+  }
+</div>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Amana Supermarket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Al-Amana Supermarket</h1>
+    <nav aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#sales">Sales</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="products">
+      <h2>Products</h2>
+      <p id="status" role="status"></p>
+      <button id="retry" type="button" class="btn btn-outline-danger mb-2" hidden>Try again</button>
+      <div class="d-flex gap-2 mb-3">
+        <label class="visually-hidden" for="search">Search</label>
+        <input id="search" class="form-control" type="search" placeholder="Search by name">
+        <label class="visually-hidden" for="filter">Filter</label>
+        <select id="filter" class="form-select">
+          <option value="all">All</option>
+          <option value="available">Available</option>
+          <option value="low">Low stock</option>
+        </select>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" id="productsList">
+      </div>
+    </section>
+
+    <section id="sales">
+      <h2>Sales</h2>
+      <p>Total: <strong id="salesTotal">0</strong> EGP</p>
+      <p id="message" role="status"></p>
+    </section>
+    <section id="add-product">
+      <h2>Add Product</h2>
+      <form id="productForm">
+        <label for="name">Name</label>
+        <input id="name" class="form-control" required minlength="2">
+        <label for="price">Price</label>
+        <input id="price" class="form-control" type="number" min="1" step="0.01" required>
+        <label for="stock">Quantity</label>
+        <input id="stock" class="form-control" type="number" min="0" step="1" required>
+        <button type="submit" class="btn btn-success mt-2">Save</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Practice project - Session 8</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<h2>Products</h2>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+  @for (product of products; track product.id) {
+    <div class="col">
+      <article class="card h-100 p-3 text-center">
+        <h3 class="h5">{{ product.name }}</h3>
+        <p>Price: {{ product.price }} EGP</p>
+        <p>Quantity: {{ product.stock }}</p>
+      </article>
+    </div>
+  }
+</div>

@@ -1,0 +1,9 @@
+<!-- Replace product-list.html with this file and fix the 4 errors. -->
+<h2>Products</h2>
+<input class="form-control mb-3" (input)="onSearch()">
+<p>Total sales: {{ salesTotal }} EGP</p>
+
+@for (product of visibleProducts()) {
+  <p>{{ product.name }}</p>
+  <button type="button" disabled="product.stock === 0" (click)="sell(product)">Sell</button>
+}

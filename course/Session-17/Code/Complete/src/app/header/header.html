@@ -1,0 +1,13 @@
+<header class="bg-success text-white p-3">
+  <h1 class="h3">{{ title }}</h1>
+  @if (auth.user(); as user) {
+    <nav class="d-flex gap-3 align-items-center">
+      <a class="link-light" routerLink="/products" routerLinkActive="fw-bold" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+      @if (auth.isAdmin()) {
+        <a class="link-light" routerLink="/products/new" routerLinkActive="fw-bold">Add product</a>
+      }
+      <span class="ms-auto">{{ user.name }}</span>
+      <button type="button" class="btn btn-sm btn-light" id="logout" (click)="logout()">Log out</button>
+    </nav>
+  }
+</header>

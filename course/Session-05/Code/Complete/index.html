@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Amana Supermarket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Al-Amana Supermarket</h1>
+    <nav aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="#sales">Sales</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="products">
+      <h2>Products</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <div class="col">
+          <article class="product-card card h-100">
+            <img src="images/rice.svg" alt="Rice" width="120" height="120">
+            <h3>Rice</h3>
+            <p>Price: <strong>45 EGP</strong></p>
+            <p>Quantity: <span id="stock1">8</span></p>
+            <button type="button" class="btn btn-success" onclick="sellProduct(1)">Sell One Unit</button>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product-card card h-100">
+            <img src="images/milk.svg" alt="Milk" width="120" height="120">
+            <h3>Milk</h3>
+            <p>Price: <strong>35 EGP</strong></p>
+            <p>Quantity: <span id="stock2">3</span></p>
+            <button type="button" class="btn btn-success" onclick="sellProduct(2)">Sell One Unit</button>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product-card card h-100">
+            <img src="images/juice.svg" alt="Juice" width="120" height="120">
+            <h3>Juice</h3>
+            <p>Price: <strong>30 EGP</strong></p>
+            <p>Quantity: <span id="stock3">5</span></p>
+            <button type="button" class="btn btn-success" onclick="sellProduct(3)">Sell One Unit</button>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product-card card h-100">
+            <img src="images/pasta.svg" alt="Pasta" width="120" height="120">
+            <h3>Pasta</h3>
+            <p>Price: <strong>18 EGP</strong></p>
+            <p>Quantity: <span id="stock4">2</span></p>
+            <button type="button" class="btn btn-success" onclick="sellProduct(4)">Sell One Unit</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sales">
+      <h2>Sales</h2>
+      <p>Total: <strong id="salesTotal">0</strong> EGP</p>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Practice project - Session 5</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

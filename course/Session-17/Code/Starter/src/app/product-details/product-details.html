@@ -1,0 +1,13 @@
+@if (product(); as item) {
+  <h2>{{ item.name }}</h2>
+  <p>Category: {{ item.category }}</p>
+  <p>Price: {{ item.price }} EGP</p>
+  <p>Quantity: {{ item.stock }}</p>
+  <div class="d-flex gap-2 mb-3">
+    <a class="btn btn-outline-primary" [routerLink]="['/products', item.id, 'edit']">Edit</a>
+    <button type="button" class="btn btn-outline-danger" id="delete" (click)="remove(item.id)">Delete</button>
+  </div>
+} @else {
+  <p>{{ message() }}</p>
+}
+<a routerLink="/products">Back to products</a>

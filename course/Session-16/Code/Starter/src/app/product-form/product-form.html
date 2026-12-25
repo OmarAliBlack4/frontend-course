@@ -1,0 +1,38 @@
+<h2>{{ id() ? 'Edit product' : 'Add product' }}</h2>
+
+@if (error()) {
+  <p class="alert alert-danger" role="alert">{{ error() }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" style="max-width: 360px">
+  <label for="name">Name</label>
+  <input id="name" class="form-control" formControlName="name">
+  @if (form.controls.name.touched && form.controls.name.invalid) {
+    <p class="text-danger">Name needs at least 2 characters</p>
+  }
+
+  <label for="price">Price</label>
+  <input id="price" class="form-control" type="number" formControlName="price">
+  @if (form.controls.price.touched && form.controls.price.invalid) {
+    <p class="text-danger">Price must be at least 1</p>
+  }
+
+  <label for="stock">Quantity</label>
+  <input id="stock" class="form-control" type="number" formControlName="stock">
+  @if (form.controls.stock.touched && form.controls.stock.invalid) {
+    <p class="text-danger">Quantity cannot be negative</p>
+  }
+
+  <label for="category">Category</label>
+  <select id="category" class="form-select" formControlName="category">
+    <option value="">Choose a category</option>
+    @for (category of categories; track category) {
+      <option [value]="category">{{ category }}</option>
+    }
+  </select>
+  @if (form.controls.category.touched && form.controls.category.invalid) {
+    <p class="text-danger">Category is required</p>
+  }
+
+  <button type="submit" class="btn btn-success mt-3">Save</button>
+</form>

@@ -1,0 +1,26 @@
+<h2>Products</h2>
+
+<label class="visually-hidden" for="search">Search</label>
+<input id="search" class="form-control mb-3" placeholder="Search by name" (input)="onSearch($event)">
+
+<p>Total sales: <strong id="salesTotal">{{ salesTotal() }}</strong> EGP</p>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+  @for (product of visibleProducts(); track product.id) {
+    <div class="col">
+      <article class="card h-100 p-3 text-center">
+        <h3 class="h5">{{ product.name }}</h3>
+        <p>Price: {{ product.price }} EGP</p>
+        <p>Quantity: {{ product.stock }}</p>
+        @if (product.stock > 0 && product.stock <= 2) {
+          <p class="text-warning-emphasis">Low stock</p>
+        }
+        <button type="button" class="btn btn-success sell" [disabled]="product.stock === 0" (click)="sell(product)">
+          Sell One Unit
+        </button>
+      </article>
+    </div>
+  } @empty {
+    <p>No products found</p>
+  }
+</div>
